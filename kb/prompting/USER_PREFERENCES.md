@@ -40,3 +40,12 @@
 
 ## Not supported by evidence
 No recorded preferences about sitting/sleeping animation style, running vs walking speeds (beyond kit defaults), or specific camera lens choices beyond the kit rules.
+
+## Added 2026-11-29 (lie-clones session, Linux cloud)
+- Clones must be visibly different from the real characters: "hologram vibes, like a transparent, blue neon hologram".
+- Shader "more cinematic, needs to be more vibrant" -> bloom + saturation/contrast grade became the default look.
+- Animation must not feel static: "zoom on character's face when they're talking", motion graphics such as typewriter text "above their head ... make sure it follows their head movement"; smug beat facing the camera on a punchline.
+- Speech bubble style: white pixel bubble, black outline, small tail bottom-left, black Minecraft-font text (user reference image, pig "This is a message").
+- Review step: "dont run a preview render, just give me a contact sheet" -> after the look is set, send a contact sheet and only full-render on approval.
+- Voice: am_adam at 1.2x (tempo 1.2, pitch +3); captions delivered as the separate green-screen clip.
+- Prefers normal render on this machine over Google Colab ("ribet").

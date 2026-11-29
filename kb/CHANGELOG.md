@@ -21,6 +21,7 @@
 | 2026-11-27 | MC-ANIMATOR-KIT + zip (identical) | VERIFIED |
 | 2026-11-27 | engine 3+ (what-if-growing): stages/log scale, foot plant, OBB house break, door, parrot, HUD, vo_time.py | VERIFIED (one project); stages/HUD EXPERIMENTAL |
 | 2026-11-27 | Vindicator door, vanilla bed, Ominous Bottle jiggle, flowing water | UNRESOLVED / NO EVIDENCE |
+| 2026-11-29 | lie-clones (engine 3 + Linux cloud): suburb set, collapse rubble (instanced, heap spread), instanced crowds (312 + 40), hologram clone material, HDR post (bloom + ACES + grade), Minecraft-font speech bubbles / advancement toasts / counter (screen-space HUD), GL_ARGS in render.js, Parakeet word timings + green-screen captions | VERIFIED (one project, CPU SwiftShader render) |
 
 ## KB validation notes (how v1 was checked)
 Every relative markdown link (bracket-paren form) in every `.md` file was resolved against the file's folder and checked for existence; the ZIP was

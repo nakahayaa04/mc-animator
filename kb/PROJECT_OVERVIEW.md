@@ -36,3 +36,10 @@ There is no shared library folder: every project is a forked copy of the previou
 - No physics engine (no cannon/ammo/rapier); no raycasting-based collision.
 - No Vindicator, Ominous Bottle or flowing-water implementation (see `bugs/KNOWN_ISSUES.md`).
 - No git repository in the project folder.
+
+## lie-clones (2026-11-29, Linux cloud session) — "IN THIS TOWN, EVERY LIE CREATES A CLONE", 60 s 2K
+From the user's 60 s storyboard (10 shots). Engine 3 copied to `~/mc-animator-work/lie-clones`; new in this project: suburban street set + two off-site
+interiors, Leo's garage/house collapse (instanced rubble with heap spreading and a dig pass), instanced crowds (40 homework kids, 312-clone army),
+hologram clone material (MeshBasic + onBeforeCompile: fresnel rim, scanlines, flicker), HDR post pass (bloom, ACES, vibrance/contrast/teal-orange grade),
+screen-space Minecraft-font HUD (typewriter speech bubbles riding heads, advancement toasts with skin faces, clone counter), `speak()` talking gestures.
+Cast: narrator `skin-hanss` (layout `player`), Leo = user skin (layout `leo`, painted mouth erased on canvas only), red / dark / grey user skins (anime faces, layouts `red`/`dark`/`grey`), villagers for Leo's mom, firefighter, workers.
