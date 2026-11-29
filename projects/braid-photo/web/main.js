@@ -178,9 +178,9 @@ function applyHero(t) {
     qi.copy(P.head.quaternion).invert();
     for (const d of dirs) d.applyQuaternion(qi);
   } else {           // zero-g: rises from the back of the head, slow travelling wave
-    B.position.set(-0.04, 0.36, -0.24);
+    const win = S.shotAt(t).set === 'window'; B.position.set(-0.04, win ? 0.48 : 0.36, win ? 0.05 : -0.24);
     for (let k = 0; k < N; k++) { const u = k / (N - 1), ph = t * 0.85 - k * 0.55;
-      dirs.push(V3(-0.1 - 0.1 * u + 0.3 * Math.sin(ph) + 0.08 * Math.sin(t * 0.5 + k), 0.75 + 0.3 * u + 0.15 * Math.sin(ph * 0.8 + 1), -0.4 + 0.25 * u + 0.2 * Math.sin(ph * 0.7 + 2)).normalize()); }
+      dirs.push(win ? V3(0.12 * Math.sin(ph), 0.7 - 1.5 * u + 0.12 * Math.sin(ph * 0.8 + 1), 0.75 - 0.2 * u + 0.12 * Math.sin(ph * 0.7)).normalize() : V3(-0.1 - 0.1 * u + 0.3 * Math.sin(ph) + 0.08 * Math.sin(t * 0.5 + k), 0.75 + 0.3 * u + 0.15 * Math.sin(ph * 0.8 + 1), (S.shotAt(t).set === 'window' ? 1 : -1) * (0.4 - 0.25 * u) + 0.2 * Math.sin(ph * 0.7 + 2)).normalize()); }
   }
   B.quaternion.identity(); let prev = qi.identity().clone();
   for (let k = 0; k < N; k++) { qa.setFromUnitVectors(DOWN, dirs[k]); qb.copy(prev).invert().multiply(qa); hero.segs[k].quaternion.copy(qb); prev = qa.clone(); }
@@ -435,9 +435,9 @@ function setTime(t) {
   const braidMid = hero.segs[4].localToWorld(V3(0, 0, 0)), headC = hero.R.parts.head.localToWorld(V3(0, 0.25, 0.1)), body = hero.R.parts.upper.localToWorld(V3(0, 0, 0));
   let look = V3(...ctx.look);
   if (shot.id === 'S2b') { const win = braidMid.clone().add(V3(0.31, -0.13, -0.94)), d = braidMid.clone().sub(win).normalize(), u = sst(seg(t, 14.85, 16.13));
-    ctx.pos = braidMid.clone().addScaledVector(d, lerp(0.95, 0.75, u)).add(V3(-0.12, 0.06, 0)).toArray(); look = braidMid.clone(); }
+    ctx.pos = braidMid.clone().addScaledVector(d, lerp(2.4, 2.1, u)).add(V3(-0.12, 0.06, 0)).toArray(); look = braidMid.clone().lerp(headC, 0.5); }
   // music punches: tiny push on snares
-  const punch = t >= DROP ? hit(t, S.SNARES, 0.09) * 0.035 + hit(t, S.KICKS, 0.12) * 0.05 : 0;
+  const punch = 0 && t >= DROP ? hit(t, S.SNARES, 0.09) * 0.035 + hit(t, S.KICKS, 0.12) * 0.05 : 0;
   camera.position.set(...ctx.pos); camera.fov = ctx.fov * (1 - punch); camera.near = shot.set === 'orbit' ? 0.3 : 0.03; camera.far = 4500; camera.updateProjectionMatrix();
   camera.up.set(Math.sin(ctx.roll || 0), Math.cos(ctx.roll || 0), 0); camera.lookAt(look);
   const fp = ctx.focus === 'braid' ? braidMid : ctx.focus === 'body' ? body : headC;
@@ -462,8 +462,8 @@ function setTime(t) {
   const cutW = (() => { let v = 0; for (const c of [6.75, 10.75, ...S.KICKS]) { const u = (t - c) / 0.1; if (u > -1 && u < 1) v = Math.max(v, 1 - Math.abs(u)); } return v; })();
   const dir = Math.floor(t * 3) % 2 ? 1 : -1;
   FU.whip.value.set(dir * cutW * (t >= DROP - 0.1 ? 150 : 60) * PX, 0);
-  FU.zoom.value = (kick * 0.045 + snare * 0.018) * (t >= DROP ? 1 : 0); FU.ca.value = 0.0015 + 0.006 * (kick + snare * 0.5);
-  FU.flash.value = t >= DROP ? Math.max(0.55 * hit(t, S.KICKS, 0.06), 0.035 * hit(t, S.SNARES, 0.04)) : 0;
+  FU.zoom.value = 0; FU.ca.value = 0.0015 + 0.006 * (kick + snare * 0.5);
+  FU.flash.value = 0 && t >= DROP ? Math.max(0.55 * hit(t, S.KICKS, 0.06), 0.035 * hit(t, S.SNARES, 0.04)) : 0;
   FU.vig.value = shot.scene === 'press' ? 0.32 : 0.45; FU.fade.value = sst(seg(t, ...S.FADE)) + (t < 0.25 ? 1 - t / 0.25 : 0);
   return p;
 }

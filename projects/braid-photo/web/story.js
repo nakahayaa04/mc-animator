@@ -87,6 +87,6 @@ export const SHOTS = [
   { id: 'S4', t0: 18.41, t1: 21.63, scene: 'space', set: 'cupola',
     cam: t => { const u = ease(seg(t, 18.41, 21.63)); return { pos: add(mix3([0.08, 2.4, -1.05], [0.02, 2.37, -0.75], u), hand(t, 0.35)), look: [0, 2.33, 1.2], fov: 40, focus: 'head', ap: 40 }; } },
   { id: 'S5', t0: 21.63, t1: END + 1, scene: 'space', set: 'orbit',
-    cam: t => { const u = ease(seg(t, 21.63, END)); return { pos: add(X5, mix3([-3, 4.3, 13], [-4.5, 5.8, 18], u)), look: add(X5, [0, -0.4, 0]), fov: 50, focus: 'body', ap: 14, roll: -0.16 }; } },
+    cam: t => { const u = ease(seg(t, 21.63, END)); return { pos: add(X5, [13 * Math.sin(-0.6 + 2.4 * u), 3.8, 13 * Math.cos(-0.6 + 2.4 * u)]), look: add(X5, [0, -0.4, 0]), fov: 50, focus: 'body', ap: 14, roll: -0.08 }; } },
 ];
 export const shotAt = t => SHOTS.find(s => t >= s.t0 && t < s.t1) || SHOTS[SHOTS.length - 1];
