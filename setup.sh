@@ -29,7 +29,7 @@ if [ ! -d ~/.local/node24 ]; then V=v24.22.3; curl -fsSL https://nodejs.org/dist
 command -v graphify >/dev/null || uv tool install -q graphifyy
 graphify install >/dev/null || true
 for p in DietrichGebert/ponytail JuliusBrussee/caveman; do claude plugin marketplace add $p >/dev/null || true; claude plugin install ${p#*/}@${p#*/} >/dev/null || true; done
-echo '{"defaultMode":"ultra"}' > ~/.config/ponytail/config.json
+mkdir -p ~/.config/caveman; echo '{"defaultMode":"full"}' > ~/.config/ponytail/config.json; echo '{"defaultMode":"caveman"}' > ~/.config/caveman/config.json
 cat > ~/.claude/combined-statusline.sh <<'SL'
 #!/usr/bin/env bash
 in=$(cat)
