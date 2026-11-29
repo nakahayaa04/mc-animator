@@ -8,4 +8,5 @@ Linux commands (replace the Windows ones in kb/workflow):
   $PY tools/vo.py $KIT && $PY tools/vo_fx.py ; node tools/render.js events && $PY tools/mix.py
   node tools/render.js video silent.mp4 ; bash tools/mux.sh
 No GPU: ~1.9 s/frame at 2K (60 s video ~57 min). Run video render in background, preview with RES=540x960.
+Colab GPU render (untested): `bash tools/pack_colab.sh` in project -> upload colab.zip in `colab/render.ipynb`.
 what-if-growing extras (foot-plant, OBB break, vo_time.py): growing-delta/.

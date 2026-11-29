@@ -1,4 +1,5 @@
 // node tools/render.js stills 1.5,8,14.2 | events | video out.mp4 [f0] [f1]   (size = RES in web/story.js; override: RES=1080x1920 node tools/render.js ...)
+// GL_ARGS overrides the ANGLE backend flag (Windows default d3d11; Colab GPU: see colab/render.ipynb).
 // Playwright comes from the animation kit (NODE_PATH=<kit>/node_modules).
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -6,7 +7,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 (async () => {
   const mode = process.argv[2];
-  const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] });
+  const browser = await chromium.launch({ args: ['--allow-file-access-from-files', ...(process.env.GL_ARGS || '--use-angle=d3d11').split(' '), '--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('console', m => console.log('[page]', m.text()));
   page.on('pageerror', e => console.log('[err]', e.message));
